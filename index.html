@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الذهبي - ذكاء اصطناعي</title>
+<meta name="description" content="الذهبي، مساعد ذكاء اصطناعي عربي بيحكي إدلبي خفيف">
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:#0a0a0a;color:#fff;height:100dvh;display:flex;flex-direction:column}
+header{padding:16px;text-align:center;border-bottom:1px solid #2a2a2a}
+header h1{margin:0;color:#f5c542;font-size:26px}
+header p{margin:4px 0 0;color:#aaa;font-size:14px}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto}
+.msg{max-width:85%;padding:11px 15px;border-radius:18px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.me{align-self:flex-start;background:#f5c542;color:#000;border-bottom-right-radius:4px}
+.bot{align-self:flex-end;background:#1c1c1c;border:1px solid #333;border-bottom-left-radius:4px}
+form{display:flex;gap:8px;padding:12px;max-width:760px;width:100%;margin:0 auto}
+input{flex:1;padding:13px;border-radius:14px;border:1px solid #444;background:#111;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#f5c542}
+button{padding:13px 20px;border:0;border-radius:14px;background:#f5c542;color:#000;font-weight:800;cursor:pointer;font-size:16px}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<header><h1>الذهبي</h1><p>مساعدك الذكي، بيحكي معك عادي</p></header>
+<div id="chat"><div class="msg bot">أهلاً يا براء، كيفك؟ اسألني أي شي وأنا بجاوبك</div></div>
+<form id="form">
+<input id="text" placeholder="اكتب رسالتك هون..." autocomplete="off">
+<button id="send">ابعت</button>
+</form>
+<script>
+const API = "__WORKER_URL__";
+const chat = document.getElementById('chat');
+const form = document.getElementById('form');
+const text = document.getElementById('text');
+const send = document.getElementById('send');
+const history = [];
+function add(t, who){
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.textContent = t;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const q = text.value.trim();
+  if(!q) return;
+  add(q, 'me');
+  history.push({role:'user', content:q});
+  text.value = '';
+  send.disabled = true;
+  const wait = add('عم فكّر...', 'bot');
+  try{
+    const r = await fetch(API, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({messages: history.slice(-10)})
+    });
+    const data = await r.json();
+    const reply = data.reply || 'ما وصلني رد، جرّب مرة تانية';
+    wait.textContent = reply;
+    history.push({role:'assistant', content:reply});
+  }catch(err){
+    wait.textContent = 'صار خطأ بالاتصال، جرّب مرة تانية';
+  }
+  send.disabled = false;
+  text.focus();
+};
+</script>
+</body>
+</html>
