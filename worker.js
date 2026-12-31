@@ -4,6 +4,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, {headers: CORS});
+    if (request.method === 'GET' && url.pathname === '/google924b2bb4349e5bd9.html') {
+      return new Response('google-site-verification: google924b2bb4349e5bd9.html', {headers: {'Content-Type':'text/html; charset=utf-8'}});
+    }
     if (request.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
       return new Response(HTML, {headers: {'Content-Type':'text/html; charset=utf-8'}});
     }
