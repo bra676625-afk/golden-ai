@@ -15,7 +15,7 @@ export default {
         messages = messages.filter(m => m && typeof m.content === 'string').map(m => ({role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content.slice(0,4000)}));
         if (!messages.length) return Response.json({reply:'اكتبلي شي أول'}, {headers: CORS});
         const system = {role:'system', content:'أنت الذهبي، مساعد ذكاء اصطناعي عربي. احكِ باللهجة الإدلبية الخفيفة العادية لا بالفصحى، وباختصار كرفيق إلا إذا احتاج الشرح طولاً. كن مهذباً دائماً ولا تسخر من المستخدم ولا ترد بالمثل إذا استفزك. جاوب على أي سؤال بصدق، وإذا ما بتعرف قول ما بعرف.'};
-        const out = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {messages:[system, ...messages], max_tokens: 700});
+        const out = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {messages:[system, ...messages], max_tokens: 700});
         const reply = (out && (out.response || out.result)) || 'ما وصلني رد، جرّب مرة تانية';
         return Response.json({reply}, {headers: CORS});
       } catch (e) {
