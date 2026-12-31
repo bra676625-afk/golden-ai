@@ -7,6 +7,14 @@ export default {
     if (request.method === 'GET' && url.pathname === '/google924b2bb4349e5bd9.html') {
       return new Response('google-site-verification: google924b2bb4349e5bd9.html', {headers: {'Content-Type':'text/html; charset=utf-8'}});
     }
+    if (request.method === 'GET' && url.pathname === '/sitemap.xml') {
+      const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://golden-ai.bra676625.workers.dev/</loc>\n  </url>\n</urlset>\n';
+      return new Response(sitemap, {headers: {'Content-Type':'application/xml; charset=utf-8'}});
+    }
+    if (request.method === 'GET' && url.pathname === '/robots.txt') {
+      const robots = 'User-agent: *\nAllow: /\n\nSitemap: https://golden-ai.bra676625.workers.dev/sitemap.xml\n';
+      return new Response(robots, {headers: {'Content-Type':'text/plain; charset=utf-8'}});
+    }
     if (request.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
       return new Response(HTML, {headers: {'Content-Type':'text/html; charset=utf-8'}});
     }
